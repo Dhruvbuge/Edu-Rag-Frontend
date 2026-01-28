@@ -1,70 +1,169 @@
-# Getting Started with Create React App
+🎓 Edu-RAG Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based chat interface for an Educational Retrieval-Augmented Generation (RAG) system.
+This frontend allows users to ask questions and receive AI-generated answers powered by a FastAPI + Qdrant backend.
 
-## Available Scripts
+🚀 Live Demo
 
-In the project directory, you can run:
+🔗 Frontend (Netlify):
+https://eduragai.netlify.app
 
-### `npm start`
+🔗 Backend (Render):
+https://edu-rag-backend.onrender.com
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+📌 Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+💬 Clean chat-style UI for asking questions
 
-### `npm test`
+🧠 AI-powered answers from an educational knowledge base
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+🔗 Connected to a RAG backend (FastAPI + Qdrant)
 
-### `npm run build`
+🌐 Fully deployed on Netlify
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+📱 Responsive and minimal UI
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+⚠️ Displays error messages when backend is unavailable
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🧱 Tech Stack
+Frontend
 
-### `npm run eject`
+React (Create React App)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+JavaScript (ES6)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+CSS for styling
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Fetch API for backend communication
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Backend (connected service)
 
-## Learn More
+FastAPI
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Qdrant Vector Database
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Sentence Transformers / Embeddings
 
-### Code Splitting
+Render (deployment)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+🗂️ Project Structure
+src/
+├── components/
+│   ├── ChatInput.js        # Input box & send button
+│   ├── ChatWindow.js      # Main chat container
+│   ├── MessageBubble.js   # User & AI message bubbles
+│   ├── Header.js          # App header
+│   ├── Footer.js          # Footer with disclaimer
+│   └── Sidebar.js         # New chat / navigation
+│
+├── App.js                 # Main app component
+├── App.css                # App-level styling
+├── index.js               # React entry point
 
-### Analyzing the Bundle Size
+🔄 How It Works
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+User types a question in the chat input
 
-### Making a Progressive Web App
+Frontend sends a POST request to:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+/query
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+on the backend
 
-### Deployment
+Backend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Retrieves relevant context from Qdrant
 
-### `npm run build` fails to minify
+Generates an answer using an AI model
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Response is displayed in the chat window
+
+🔗 Backend API Integration
+Endpoint Used
+POST /query
+
+Example Request
+{
+  "question": "What is machine learning?",
+  "top_k": 5
+}
+
+Example Response
+{
+  "answer": "Machine learning is a subset of artificial intelligence..."
+}
+
+⚙️ Environment Configuration
+
+The frontend directly calls the deployed backend URL.
+
+If needed, you can use an environment variable:
+
+REACT_APP_BACKEND_URL=https://edu-rag-backend.onrender.com
+
+
+And access it in code via:
+
+process.env.REACT_APP_BACKEND_URL
+
+🛠️ Running Locally
+
+Clone the repository:
+
+git clone https://github.com/Dhruvbuge/Edu-Rag-Frontend.git
+cd Edu-Rag-Frontend
+
+
+Install dependencies:
+
+npm install
+
+
+Start development server:
+
+npm start
+
+
+Open:
+
+http://localhost:3000
+
+🌍 Deployment
+
+Hosting: Netlify
+
+Build Command: npm run build
+
+Publish Directory: build
+
+Netlify automatically rebuilds and redeploys on every GitHub push.
+
+📸 UI Preview
+
+A simple and intuitive chat interface designed for educational use.
+
+🧠 Use Case
+
+This frontend is designed to work with an Educational RAG system, useful for:
+
+Learning concepts (AI, ML, Data Science, etc.)
+
+Exploring educational documents
+
+AI-powered tutoring interfaces
+
+⚠️ Disclaimer
+
+This application uses AI and may generate incorrect or incomplete answers.
+Please verify critical information independently.
+
+👨‍💻 Author
+
+Dhruv Buge
+Computer Science (AI & ML) Undergraduate
+GitHub: https://github.com/Dhruvbuge
+
+📄 License
+
+This project is for educational and demonstration purposes.
